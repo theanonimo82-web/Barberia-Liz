@@ -24,7 +24,6 @@
       --pink-ring: rgba(244, 91, 155, 0.55);
       --on-pink: #0b0a0c;
       --ok: #5cd69a;
-      --ok-soft: rgba(92, 214, 154, 0.14);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -83,7 +82,9 @@
       flex-direction: column;
       justify-content: flex-end;
       overflow: hidden;
-      background-color: #100d12;
+      background:
+        radial-gradient(circle at 75% 25%, rgba(244, 91, 155, 0.28), transparent 55%),
+        linear-gradient(160deg, #1b111a 0%, #100d12 100%);
     }
 
     .hero-img {
@@ -114,6 +115,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 7px;
       z-index: 2;
     }
 
@@ -123,7 +125,7 @@
       gap: 9px;
       font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--text);
     }
@@ -149,6 +151,7 @@
       color: var(--text-muted);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+      white-space: nowrap;
     }
 
     .status-chip.open {
@@ -250,6 +253,12 @@
       white-space: nowrap;
     }
 
+    .price-note {
+      margin-top: 10px;
+      white-space: normal;
+      color: var(--text-muted);
+    }
+
     /* ================= SERVICIOS ================= */
     .service-list {
       display: flex;
@@ -297,11 +306,11 @@
       min-width: 0;
     }
 
-    .service-radio {
+    .service-check {
       margin-top: 3px;
       width: 18px;
       height: 18px;
-      border-radius: 50%;
+      border-radius: 5px;
       border: 1.5px solid var(--text-subtle);
       flex-shrink: 0;
       display: grid;
@@ -309,25 +318,17 @@
       transition: border-color 160ms ease, background-color 160ms ease;
     }
 
-    .service-card.selected .service-radio {
+    .service-card.selected .service-check {
       border-color: var(--pink-bright);
       background: var(--pink);
     }
 
-    .service-radio::after {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--on-pink);
-      opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 160ms ease, transform 160ms ease;
-    }
-
-    .service-card.selected .service-radio::after {
-      opacity: 1;
-      transform: scale(1);
+    .service-card.selected .service-check::after {
+      content: "✓";
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--on-pink);
+      line-height: 1;
     }
 
     .service-name {
@@ -344,15 +345,6 @@
       line-height: 1.38;
     }
 
-    .service-meta {
-      margin-top: 5px;
-      font-size: 0.74rem;
-      color: var(--text-subtle);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
     .service-price {
       text-align: right;
       flex-shrink: 0;
@@ -365,6 +357,10 @@
       color: var(--pink-bright);
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
+    }
+
+    .service-price strong.quote {
+      font-size: 0.86rem;
     }
 
     .service-price span {
@@ -390,9 +386,11 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
+      min-width: 0;
     }
 
-    .field label {
+    .field label,
+    .quick-label {
       font-size: 0.8rem;
       font-weight: 600;
       color: #e4dbe6;
@@ -417,9 +415,10 @@
       background: #0e0c10;
       color: var(--text);
       font: inherit;
-      font-size: 0.96rem;
+      font-size: 1rem;
       outline: none;
       color-scheme: dark;
+      scroll-margin-bottom: 100px;
       transition: border-color 160ms ease, box-shadow 160ms ease;
     }
 
@@ -455,8 +454,9 @@
 
     .field-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
+      min-width: 0;
     }
 
     @media (max-width: 360px) {
@@ -479,6 +479,7 @@
 
     .day-chip {
       flex: 0 0 auto;
+      min-height: 44px;
       padding: 6px 11px;
       border-radius: 999px;
       border: 1px solid var(--line-strong);
@@ -506,11 +507,6 @@
       gap: 6px;
     }
 
-    .schedule-hint strong {
-      color: var(--pink-bright);
-      font-weight: 600;
-    }
-
     /* ================= VISTA PREVIA WHATSAPP ================= */
     .wa-preview {
       border-radius: var(--radius-md);
@@ -523,6 +519,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
       margin-bottom: 7px;
       font-size: 0.72rem;
@@ -548,6 +545,7 @@
 
     .btn-ghost {
       flex: 1;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -671,9 +669,13 @@
 
     .phone-link {
       color: var(--pink-bright);
-      text-decoration: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
     }
 
     /* ================= FOOTER ================= */
@@ -709,7 +711,7 @@
 
     .cta-summary {
       min-width: 0;
-      flex: 0 1 42%;
+      flex: 1;
     }
 
     .cta-summary-label {
@@ -731,16 +733,18 @@
     }
 
     .btn-reserve {
-      flex: 1;
+      flex: 0 0 auto;
       min-height: 50px;
+      padding: 0 14px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, var(--pink-bright) 0%, var(--pink-deep) 100%);
-      color: #ffffff;
+      background: linear-gradient(135deg, #ffa1cb, #f465a6);
+      color: #160b13;
       font: inherit;
-      font-size: 1rem;
+      font-size: 0.875rem;
       font-weight: 800;
       letter-spacing: 0.01em;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -751,11 +755,16 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .btn-reserve:hover {
+    .btn-reserve:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .btn-reserve:hover:not(:disabled) {
       filter: brightness(1.06);
     }
 
-    .btn-reserve:active {
+    .btn-reserve:active:not(:disabled) {
       transform: scale(0.98);
     }
 
@@ -788,25 +797,36 @@
 
     /* ================= MODAL CONFIRMACIÓN ================= */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      border: 0;
+      margin: 0;
+      padding: 16px;
       z-index: 90;
-      background: rgba(5, 4, 6, 0.82);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      color: var(--text);
+      background: transparent;
+      overflow: auto;
       display: none;
       align-items: flex-end;
       justify-content: center;
-      padding: 16px;
     }
 
     .modal-backdrop[open] {
       display: flex;
     }
 
+    .modal-backdrop::backdrop {
+      background: rgba(5, 4, 6, 0.82);
+      backdrop-filter: blur(6px);
+    }
+
     .modal-sheet {
       width: 100%;
       max-width: 448px;
+      max-height: 100%;
+      overflow: auto;
       background: var(--surface);
       border: 1px solid var(--pink-ring);
       border-radius: 22px;
@@ -855,8 +875,8 @@
       width: 100%;
       min-height: 48px;
       border-radius: 13px;
-      background: linear-gradient(135deg, var(--pink-bright) 0%, var(--pink-deep) 100%);
-      color: #fff;
+      background: linear-gradient(135deg, #ffa1cb, #f465a6);
+      color: #160b13;
       text-decoration: none;
       font-weight: 800;
       font-size: 0.98rem;
@@ -865,23 +885,19 @@
       justify-content: center;
       gap: 8px;
     }
-    .price-note{margin-top:10px;white-space:normal;color:var(--text-muted)}
-    .service-price strong.quote{font-size:.86rem}
-    .quick-label{font-size:.8rem;font-weight:600;color:#e4dbe6}
-    .day-chip,.btn-ghost{min-height:44px}
-    .field-row,.field{min-width:0}.field-row{grid-template-columns:repeat(2,minmax(0,1fr))}
-    @media(max-width:360px){.field-row{grid-template-columns:1fr}.wa-preview-head{flex-wrap:wrap}}
-    .input,.select{font-size:1rem;scroll-margin-bottom:100px}
-    .btn-reserve,.modal-wa-link{color:#160b13;background:linear-gradient(135deg,#ffa1cb,#f465a6)}
-    :focus-visible{outline:2px solid var(--pink-bright);outline-offset:3px}
-    .modal-backdrop{width:100%;height:100%;max-width:none;max-height:none;border:0;margin:0;color:var(--text);background:transparent;overflow:auto}
-    .modal-backdrop::backdrop{background:rgba(5,4,6,.82);backdrop-filter:blur(6px)}
-    .modal-sheet{max-height:100%;overflow:auto}.cta-summary{flex-basis:44%}
-    .btn-reserve{flex:0 0 auto;padding:0 12px;font-size:.875rem;white-space:nowrap}
-    .cta-summary{flex:1}
-    .phone-link{text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
-    .status-chip{white-space:nowrap}.hero-topbar{gap:7px}.brand-mark{letter-spacing:.09em}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+    :focus-visible {
+      outline: 2px solid var(--pink-bright);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -890,8 +906,9 @@
     <header class="hero">
       <img
         class="hero-img"
-        src="/api/fs/ba78474f-78fd-4425-9b60-bc66c752140c/download/attachments/generated/359bfceb-5f16-5f3c-be4c-77228c03fbad.webp"
+        src="portada.webp"
         alt="Portada de barbería con iluminación rosa"
+        onerror="this.style.display='none'"
       />
       <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -935,11 +952,11 @@
             <div class="section-eyebrow">Menú</div>
             <h2 id="titulo-servicios" class="section-title">Servicios</h2>
           </div>
-          <span class="section-note">Precios en MXN</span>
+          <span class="section-note">Toca 1 o más</span>
         </div>
 
         <div class="service-list" id="serviceCards"></div>
-        <p class="section-note price-note">Precios de ejemplo. Confirma el costo por WhatsApp.</p>
+        <p class="section-note price-note">Precios orientativos en MXN. Los servicios a cotizar se confirman por WhatsApp.</p>
       </section>
 
       <!-- ============ FORMULARIO DE RESERVA ============ -->
@@ -954,9 +971,9 @@
 
         <form id="bookingForm" class="booking-panel" novalidate>
           <div class="field" id="fieldServicio">
-            <label for="servicio">Servicio</label>
+            <label for="servicio">Servicio principal <span class="opt">(o selecciona varios arriba)</span></label>
             <select id="servicio" name="servicio" class="select" required></select>
-            <span class="field-error-msg">Elige un servicio para continuar.</span>
+            <span class="field-error-msg">Elige al menos un servicio para continuar.</span>
           </div>
 
           <div class="field">
@@ -974,7 +991,7 @@
             <div class="field" id="fieldHora">
               <label for="hora">Hora</label>
               <select id="hora" name="hora" class="select" required></select>
-              <span class="field-error-msg">Elige una hora futura dentro del horario de atención.</span>
+              <span class="field-error-msg">Elige una hora disponible dentro del horario.</span>
             </div>
           </div>
 
@@ -983,6 +1000,11 @@
           <div class="field">
             <label for="cliente">Tu nombre <span class="opt">(opcional)</span></label>
             <input id="cliente" name="cliente" type="text" class="input" maxlength="48" placeholder="Escribe tu nombre" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="notas">Referencia o notas <span class="opt">(opcional)</span></label>
+            <input id="notas" name="notas" type="text" class="input" maxlength="120" placeholder="Ej. tono de tinte, diseño de uñas, fade" />
           </div>
 
           <div class="wa-preview" aria-live="polite">
@@ -1051,9 +1073,6 @@
               <div class="location-value" id="addressText">
                 Calle: Manuel Ávila Camacho # 45, Platanillo, Iguala de la Independencia, Gro.
               </div>
-              <div style="margin-top:4px;font-size:0.78rem;color:var(--text-subtle);font-variant-numeric:tabular-nums;">
-                18.3901306, -99.5046822
-              </div>
             </div>
           </div>
 
@@ -1120,19 +1139,16 @@
   <!-- ============ HOJA DE CONFIRMACIÓN WHATSAPP ============ -->
   <dialog id="waModal" class="modal-backdrop" aria-labelledby="modalTitle">
     <div class="modal-sheet">
-      <h3 id="modalTitle" class="modal-title">Tu mensaje está listo</h3>
-      <p class="modal-desc">Revisa tu mensaje y envíalo al WhatsApp de Barbería Liz para solicitar la cita. La barbería te confirmará la disponibilidad.</p>
+      <h3 id="modalTitle" class="modal-title">Cita apartada y lista</h3>
+      <p class="modal-desc">El horario quedó bloqueado en el registro de Barbería Liz. Envía este mensaje por WhatsApp para confirmar.</p>
       <div id="modalMsgBox" class="modal-msg-box"></div>
       <div class="modal-actions">
         <a id="modalWaLink" class="modal-wa-link" href="https://wa.me/527331179654" target="_blank" rel="noopener noreferrer">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
           Abrir en WhatsApp
         </a>
         <div class="inline-actions" style="margin-top: 0;">
           <button type="button" class="btn-ghost" id="btnModalCopy">Copiar mensaje</button>
-          <button type="button" class="btn-ghost" id="btnModalClose">Editar cita</button>
+          <button type="button" class="btn-ghost" id="btnModalClose">Cerrar</button>
         </div>
       </div>
     </div>
@@ -1140,10 +1156,10 @@
 
   <script>
     (function () {
+      const API_URL = "https://script.google.com/macros/s/AKfycbx7kh2yb41KcRHE8j5SvnfafVJGEolYp1TyQ7MnHg0MhgYItu65KUNX3fR3KrBaP1yrLA/exec";
       const WHATSAPP_NUMBER = "527331179654";
       const ADDRESS = "Calle: Manuel Ávila Camacho # 45, Platanillo, Iguala de la Independencia, Gro.";
 
-      // Puedes ajustar nombres, descripciones, duración o precios en pesos aquí
       const SERVICES = [
         { id: "corte", name: "Corte clásico", desc: "Corte de cabello y acabado.", price: 100 },
         { id: "barba", name: "Perfilado de barba", desc: "Define el contorno de tu barba.", price: 70 },
@@ -1153,25 +1169,30 @@
         { id: "manicure", name: "Manicure", desc: "Cuidado de las uñas de las manos.", price: null },
         { id: "pedicure", name: "Pedicure", desc: "Cuidado de las uñas de los pies.", price: null }
       ];
-      const priceText = svc => svc.price === null ? "A cotizar" : `$${svc.price} MXN`;
-      const igClock = new Intl.DateTimeFormat('en-GB', {timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-      function shopNow() {
-        const p = Object.fromEntries(igClock.formatToParts(new Date()).map(x => [x.type,x.value]));
-        return {key:`${p.year}-${p.month}-${p.day}`, minute:Number(p.hour)*60+Number(p.minute)};
-      }
 
-      // Horarios en minutos desde las 00:00 (último turno 30 min antes del cierre)
       const SCHEDULE = {
-        weekday:  { open: 17 * 60, close: 20 * 60, label: "5:00 PM a 8:00 PM", groupName: "Lunes a viernes" },
-        saturday: { open: 11 * 60, close: 18 * 60, label: "11:00 AM a 6:00 PM", groupName: "Sábado" },
-        sunday:   { open: 13 * 60, close: 17 * 60, label: "1:00 PM a 5:00 PM", groupName: "Domingo" }
+        weekday:  { open: 17 * 60, close: 20 * 60, label: "5:00 PM a 8:00 PM" },
+        saturday: { open: 11 * 60, close: 18 * 60, label: "11:00 AM a 6:00 PM" },
+        sunday:   { open: 13 * 60, close: 17 * 60, label: "1:00 PM a 5:00 PM" }
       };
+
+      const igClock = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "America/Mexico_City",
+        year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      });
+
+      function shopNow() {
+        const p = Object.fromEntries(igClock.formatToParts(new Date()).map(x => [x.type, x.value]));
+        return { key: `${p.year}-${p.month}-${p.day}`, minute: Number(p.hour) * 60 + Number(p.minute) };
+      }
 
       const elServiceCards = document.getElementById("serviceCards");
       const elServiceSelect = document.getElementById("servicio");
       const elDay = document.getElementById("dia");
       const elTime = document.getElementById("hora");
       const elName = document.getElementById("cliente");
+      const elNotes = document.getElementById("notas");
       const elQuickDays = document.getElementById("quickDays");
       const elScheduleHint = document.getElementById("scheduleHint");
       const elWaPreview = document.getElementById("waPreviewText");
@@ -1182,14 +1203,18 @@
       const elModal = document.getElementById("waModal");
       const elModalMsg = document.getElementById("modalMsgBox");
       const elModalLink = document.getElementById("modalWaLink");
+      const elBtnReserve = document.getElementById("btnStickyReserve");
 
       const DAY_NAMES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
       const DAY_SHORT = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
       const MONTH_SHORT = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 
-      function pad(n) {
-        return String(n).padStart(2, "0");
-      }
+      const selectedIds = new Set();
+      let occupiedSet = new Set();
+      let toastTimer = null;
+
+      const pad = n => String(n).padStart(2, "0");
+      const priceText = svc => svc.price === null ? "A cotizar" : `$${svc.price} MXN`;
 
       function toISODate(date) {
         return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -1222,12 +1247,11 @@
         return "weekday";
       }
 
-      let toastTimer = null;
       function showToast(msg) {
         elToast.textContent = msg;
         elToast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => elToast.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => elToast.classList.remove("show"), 2800);
       }
 
       function copyText(text, successMsg) {
@@ -1258,13 +1282,35 @@
         document.body.removeChild(ta);
       }
 
-      // 1. Estado abierto/cerrado según hora local del dispositivo
+      // ================= NUBE (GOOGLE APPS SCRIPT + SHEETS) =================
+      async function cargarHorasOcupadas(isoDate) {
+        if (!API_URL || !isoDate) return [];
+        try {
+          const url = `${API_URL}?fecha=${encodeURIComponent(isoDate)}`;
+          const res = await fetch(url, { cache: "no-store" });
+          const data = await res.json();
+          return data && data.ok ? (data.ocupadas || []) : [];
+        } catch (err) {
+          console.error("Error al consultar horarios:", err);
+          return [];
+        }
+      }
+
+      async function reservarEnNube(payload) {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      }
+
+      // ================= UI =================
       function updateOpenStatus() {
         const now = shopNow();
         const group = getScheduleGroup(parseISODate(now.key).getDay());
         const sched = SCHEDULE[group];
-        const mins = now.minute;
-        const isOpen = mins >= sched.open && mins < sched.close;
+        const isOpen = now.minute >= sched.open && now.minute < sched.close;
 
         elOpenStatus.textContent = isOpen ? "Abierto ahora" : "Cerrado ahora";
         elOpenStatus.classList.toggle("open", isOpen);
@@ -1285,7 +1331,6 @@
         });
       }
 
-      // 2. Render servicios en tarjetas y en el <select>
       function renderServices() {
         elServiceCards.innerHTML = "";
         elServiceSelect.replaceChildren(new Option("Elige un servicio", ""));
@@ -1298,45 +1343,58 @@
           btn.setAttribute("aria-pressed", "false");
           btn.innerHTML = `
             <div class="service-left">
-              <span class="service-radio" aria-hidden="true"></span>
+              <span class="service-check" aria-hidden="true"></span>
               <div>
                 <div class="service-name">${svc.name}</div>
                 <div class="service-desc">${svc.desc}</div>
               </div>
             </div>
             <div class="service-price">
-              <strong class="${svc.price === null ? 'quote' : ''}">${svc.price === null ? "A cotizar" : `$${svc.price}`}</strong>
+              <strong class="${svc.price === null ? "quote" : ""}">${svc.price === null ? "A cotizar" : `$${svc.price}`}</strong>
               ${svc.price === null ? "" : "<span>MXN</span>"}
             </div>
           `;
-          btn.addEventListener("click", () => {
-            selectService(svc.id);
-          });
+          btn.addEventListener("click", () => toggleService(svc.id));
           elServiceCards.appendChild(btn);
 
-          const opt = document.createElement("option");
-          opt.value = svc.id;
-          opt.textContent = `${svc.name} — ${priceText(svc)}`;
-          elServiceSelect.appendChild(opt);
+          elServiceSelect.add(new Option(`${svc.name} — ${priceText(svc)}`, svc.id));
         });
       }
 
-      function getSelectedService() {
-        return SERVICES.find((s) => s.id === elServiceSelect.value);
-      }
-
-      function selectService(id) {
-        elServiceSelect.value = id;
+      function syncServiceUI() {
         document.querySelectorAll(".service-card").forEach((card) => {
-          const active = card.dataset.serviceId === id;
+          const active = selectedIds.has(card.dataset.serviceId);
           card.classList.toggle("selected", active);
-          card.setAttribute("aria-pressed", active ? "true" : "false");
+          card.setAttribute("aria-pressed", String(active));
         });
-        document.getElementById("fieldServicio").classList.remove("error");
+        const first = [...selectedIds][0] || "";
+        elServiceSelect.value = first;
+        if (selectedIds.size > 0) {
+          document.getElementById("fieldServicio").classList.remove("error");
+        }
         updateSummaryAndPreview();
       }
 
-      // 3. Accesos rápidos de los próximos 7 días
+      function toggleService(id) {
+        if (selectedIds.has(id)) selectedIds.delete(id);
+        else selectedIds.add(id);
+        syncServiceUI();
+      }
+
+      function getSelectedServices() {
+        return SERVICES.filter(s => selectedIds.has(s.id));
+      }
+
+      function getTotalSummary() {
+        const list = getSelectedServices();
+        if (!list.length) return "Tu cita";
+        const sum = list.reduce((acc, s) => acc + (s.price || 0), 0);
+        const hasQuote = list.some(s => s.price === null);
+        if (sum > 0 && hasQuote) return `$${sum} + cotizar`;
+        if (sum > 0) return `$${sum} MXN`;
+        return "A cotizar";
+      }
+
       function renderQuickDays() {
         elQuickDays.innerHTML = "";
         const base = parseISODate(shopNow().key);
@@ -1354,11 +1412,11 @@
           else if (i === 1) btn.textContent = "Mañana";
           else btn.textContent = `${DAY_SHORT[d.getDay()]} ${d.getDate()}`;
 
-          btn.addEventListener("click", () => {
+          btn.addEventListener("click", async () => {
             elDay.value = iso;
             document.getElementById("fieldDia").classList.remove("error");
             syncQuickDayChips();
-            populateTimesForSelectedDay();
+            await populateTimesForSelectedDay();
             updateSummaryAndPreview();
           });
           elQuickDays.appendChild(btn);
@@ -1368,76 +1426,78 @@
       function syncQuickDayChips() {
         const val = elDay.value;
         document.querySelectorAll(".day-chip").forEach((chip) => {
-          chip.classList.toggle("active", chip.dataset.iso === val);
-          chip.setAttribute("aria-pressed", String(chip.dataset.iso === val));
+          const active = chip.dataset.iso === val;
+          chip.classList.toggle("active", active);
+          chip.setAttribute("aria-pressed", String(active));
         });
       }
 
-      // 4. Llenar horas disponibles según el día elegido
-      function populateTimesForSelectedDay() {
+      async function populateTimesForSelectedDay() {
         const previousVal = elTime.value;
         const d = parseISODate(elDay.value);
+        const now = shopNow();
         elTime.innerHTML = "";
 
-        const now = shopNow();
         if (!d || elDay.value < now.key) {
           elTime.disabled = true;
-          const opt = document.createElement("option");
-          opt.value = "";
-          opt.textContent = "Primero elige un día";
-          elTime.appendChild(opt);
+          elTime.add(new Option("Primero elige un día", ""));
           elScheduleHint.textContent = "";
           return;
         }
 
+        elTime.disabled = true;
+        elTime.add(new Option("Consultando horarios…", ""));
+
+        const ocupadas = await cargarHorasOcupadas(elDay.value);
+        occupiedSet = new Set(ocupadas.map(String));
+
         const group = getScheduleGroup(d.getDay());
         const sched = SCHEDULE[group];
-        const placeholder = document.createElement("option");
-        placeholder.value = "";
-        placeholder.textContent = "Selecciona hora";
-        elTime.appendChild(placeholder);
 
-        const lastStart = sched.close - 30;
-        let hasTimes = false;
+        elTime.innerHTML = "";
+        elTime.add(new Option("Selecciona hora", ""));
 
-        for (let m = sched.open; m <= lastStart; m += 30) {
+        let disponibles = 0;
+        for (let m = sched.open; m <= sched.close - 30; m += 30) {
           if (elDay.value === now.key && m <= now.minute) continue;
+          const valorHora = String(m);
           const label = formatTime12(m);
-          const opt = document.createElement("option");
-          opt.value = String(m);
-          opt.textContent = label;
-          elTime.appendChild(opt);
-          hasTimes = true;
+          const ocupada = occupiedSet.has(valorHora);
+          const opt = new Option(ocupada ? `${label} (Ocupado)` : label, valorHora);
+          opt.disabled = ocupada;
+          elTime.add(opt);
+          if (!ocupada) disponibles++;
         }
 
-        if (previousVal && [...elTime.options].some((o) => o.value === previousVal)) {
+        if (previousVal && !occupiedSet.has(previousVal) && [...elTime.options].some(o => o.value === previousVal)) {
           elTime.value = previousVal;
         } else {
           elTime.value = "";
         }
 
-        elTime.disabled = !hasTimes;
-        if (!hasTimes) placeholder.textContent = "Sin horas para este día";
-        elScheduleHint.textContent = hasTimes ? `Horario del ${DAY_NAMES[d.getDay()].toLowerCase()}: ${sched.label} · hora de Iguala` : "Ya no quedan horas para este día. Elige otro día.";
+        elTime.disabled = disponibles === 0;
+        elScheduleHint.textContent = disponibles > 0
+          ? `Horario del ${DAY_NAMES[d.getDay()].toLowerCase()}: ${sched.label} · ${disponibles} libres`
+          : "No quedan turnos libres para este día. Elige otro día.";
       }
 
-      // 5. Armar mensaje y enlace de WhatsApp
       function buildWhatsAppMessage() {
-        const svc = getSelectedService();
+        const list = getSelectedServices();
         const name = elName.value.trim();
+        const notes = elNotes.value.trim();
         const dayText = elDay.value ? formatLongDate(elDay.value) : "[por elegir]";
         const timeText = elTime.value ? formatTime12(Number(elTime.value)) : "[por elegir]";
+        const servicesText = list.length ? list.map(s => s.name).join(", ") : "[por elegir]";
 
         const lines = [
           "Hola Barbería Liz, quiero agendar una cita:",
-          `• Servicio: ${svc ? svc.name : "[por elegir]"}`,
+          `• Servicio(s): ${servicesText}`,
           `• Día: ${dayText}`,
           `• Hora: ${timeText}`
         ];
-        if (name) {
-          lines.push(`• Nombre: ${name}`);
-        }
-        lines.push(svc?.price === null ? "¿Me pueden confirmar la disponibilidad y el precio? Gracias." : "¿Me pueden confirmar la disponibilidad? Gracias.");
+        if (name) lines.push(`• Nombre: ${name}`);
+        if (notes) lines.push(`• Notas: ${notes}`);
+        lines.push("¿Me pueden confirmar la disponibilidad? Gracias.");
         return lines.join("\n");
       }
 
@@ -1446,25 +1506,22 @@
       }
 
       function updateSummaryAndPreview() {
-        const svc = getSelectedService();
-        elStickyName.textContent = svc ? svc.name : "Elige un servicio";
-        elStickyPrice.textContent = svc ? priceText(svc) : "Tu cita";
+        const list = getSelectedServices();
+        elStickyName.textContent = list.length ? list.map(s => s.name).join(" + ") : "Elige un servicio";
+        elStickyPrice.textContent = getTotalSummary();
         elWaPreview.textContent = buildWhatsAppMessage();
       }
 
-      // 6. Validar y abrir WhatsApp / hoja de confirmación
-      function handleReserve() {
-        populateTimesForSelectedDay();
+      async function handleReserve() {
         let valid = true;
         let firstInvalid = null;
 
         const fieldServicio = document.getElementById("fieldServicio");
         const fieldDia = document.getElementById("fieldDia");
         const fieldHora = document.getElementById("fieldHora");
+        [fieldServicio, fieldDia, fieldHora].forEach(f => f.classList.remove("error"));
 
-        [fieldServicio, fieldDia, fieldHora].forEach((f) => f.classList.remove("error"));
-
-        if (!elServiceSelect.value) {
+        if (!selectedIds.size) {
           fieldServicio.classList.add("error");
           valid = false;
           firstInvalid = firstInvalid || elServiceSelect;
@@ -1474,73 +1531,92 @@
           valid = false;
           firstInvalid = firstInvalid || elDay;
         }
-        if (!elTime.value) {
+        if (!elTime.value || occupiedSet.has(String(elTime.value))) {
           fieldHora.classList.add("error");
           valid = false;
-          firstInvalid = firstInvalid || (elTime.disabled ? elDay : elTime);
+          firstInvalid = firstInvalid || elTime;
         }
 
         if (!valid) {
           document.getElementById("reservar").scrollIntoView({ behavior: "smooth", block: "start" });
           setTimeout(() => firstInvalid && firstInvalid.focus(), 350);
-          showToast("Completa servicio, día y hora para reservar.");
+          showToast("Completa servicio, día y una hora libre.");
           return;
         }
 
-        const message = buildWhatsAppMessage();
-        const url = buildWhatsAppURL(message);
-        elModalMsg.textContent = message;
-        elModalLink.href = url;
-        if (!elModal.open) elModal.showModal();
+        elBtnReserve.disabled = true;
+        const originalBtnHTML = elBtnReserve.innerHTML;
+        elBtnReserve.textContent = "Apartando…";
+
+        try {
+          const payload = {
+            fecha: elDay.value,
+            hora: String(elTime.value),
+            servicio: getSelectedServices().map(s => s.name).join(", "),
+            nombre: elName.value.trim(),
+            notas: elNotes.value.trim()
+          };
+
+          const res = await reservarEnNube(payload);
+          if (!res || !res.ok) {
+            showToast((res && res.error) || "Ese horario ya fue apartado por otro cliente.");
+            await populateTimesForSelectedDay();
+            return;
+          }
+
+          const message = buildWhatsAppMessage();
+          elModalMsg.textContent = message;
+          elModalLink.href = buildWhatsAppURL(message);
+          if (!elModal.open) elModal.showModal();
+          await populateTimesForSelectedDay();
+        } catch (err) {
+          console.error(err);
+          showToast("No se pudo conectar para apartar el turno.");
+        } finally {
+          elBtnReserve.disabled = false;
+          elBtnReserve.innerHTML = originalBtnHTML;
+        }
       }
 
       // Event listeners
-      elServiceSelect.addEventListener("change", () => selectService(elServiceSelect.value));
-      elDay.addEventListener("change", () => {
+      elServiceSelect.addEventListener("change", () => {
+        selectedIds.clear();
+        if (elServiceSelect.value) selectedIds.add(elServiceSelect.value);
+        syncServiceUI();
+      });
+
+      elDay.addEventListener("change", async () => {
         document.getElementById("fieldDia").classList.remove("error");
         syncQuickDayChips();
-        populateTimesForSelectedDay();
+        await populateTimesForSelectedDay();
         updateSummaryAndPreview();
       });
+
       elTime.addEventListener("change", () => {
         document.getElementById("fieldHora").classList.remove("error");
         updateSummaryAndPreview();
       });
+
       elName.addEventListener("input", updateSummaryAndPreview);
+      elNotes.addEventListener("input", updateSummaryAndPreview);
 
-      document.getElementById("btnStickyReserve").addEventListener("click", handleReserve);
+      elBtnReserve.addEventListener("click", handleReserve);
       document.getElementById("bookingForm").addEventListener("submit", e => { e.preventDefault(); handleReserve(); });
-      document.getElementById("btnCopyMessage").addEventListener("click", () => {
-        copyText(buildWhatsAppMessage(), "Mensaje copiado al portapapeles");
-      });
-      document.getElementById("btnCopyAddress").addEventListener("click", () => {
-        copyText(ADDRESS, "Dirección copiada");
-      });
-      document.getElementById("btnModalCopy").addEventListener("click", () => {
-        copyText(buildWhatsAppMessage(), "Mensaje copiado");
-      });
-      document.getElementById("btnModalClose").addEventListener("click", () => {
-        elModal.close();
-      });
-      elModal.addEventListener("click", (e) => {
-        if (e.target === elModal) elModal.close();
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && elModal.open) {
-          elModal.close();
-        }
-      });
+      document.getElementById("btnCopyMessage").addEventListener("click", () => copyText(buildWhatsAppMessage(), "Mensaje copiado al portapapeles"));
+      document.getElementById("btnCopyAddress").addEventListener("click", () => copyText(ADDRESS, "Dirección copiada"));
+      document.getElementById("btnModalCopy").addEventListener("click", () => copyText(buildWhatsAppMessage(), "Mensaje copiado"));
+      document.getElementById("btnModalClose").addEventListener("click", () => elModal.close());
+      elModal.addEventListener("click", e => { if (e.target === elModal) elModal.close(); });
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && elModal.open) elModal.close(); });
 
-      // Inicializar con valores por defecto listos para reservar en 1 toque
+      // Inicialización
       renderServices();
       renderQuickDays();
-
       elDay.min = shopNow().key;
-
       syncQuickDayChips();
-      populateTimesForSelectedDay();
       updateOpenStatus();
       updateSummaryAndPreview();
+      populateTimesForSelectedDay();
     })();
   </script>
 </body>
